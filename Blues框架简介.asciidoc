@@ -1,4 +1,4 @@
-# Blues
+# Blues框架简介
 一个基于Openresty的WEB演示框架。
 
 
