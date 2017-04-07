@@ -77,16 +77,21 @@ end)
 
 ### 3-1.接口实现（案c）
 
-app:get("/json_decode", function(request,id)
+```lua
+app:get("/blues", function(request,id)
     ngx.say("==============")
     local t = utils:to_json(request)
     return t 
 end)
+```
 
 ### 3-2.返回结果
+
+
+```
 ==============
 {"key":"value"}
-
+```
 
 PS:转载到其它平台请注明作者姓名及原文链接，请勿用于商业用途。
 
