@@ -6,7 +6,7 @@
 
 
 
-### 1.接口测试
+### 1-1.接口测试
 通过CURL调用我们将要实现的REST接口:
 
 ```
@@ -15,7 +15,7 @@ curl -X GET  http://0.0.0.0/blues -d  '{"key":"value"}'
 
 在app.lua加入如下函数:
 
-### 2.接口实现（案A）
+### 1-2.接口实现（案A）
 
 app.lua 
 ```lua
@@ -39,7 +39,7 @@ app:get("/blues", function(request,id)
 end)
 ```
 
-### 3.返回结果
+### 1-3.返回结果
 
 调用结果，如下：
 ```
@@ -50,7 +50,7 @@ end)
 ```
 
 
-### 4.接口实现（案B）
+### 2-1.接口实现（案B）
 
 下面我们去掉多余的JSON遍历部分，直接将用户请求中的JSON数据转成LUA的Table变量，然后
 再把个Table变量，返回为一个JSON进行渲染。
@@ -66,12 +66,27 @@ app:get("/blues", function(request,id)
 end)
 ```
 
-### 5.返回结果
+### 2-2.返回结果
 
 调用结果，如下：
 ```
 {"key":"value"}
 ```
+
+
+
+### 3-1.接口实现（案c）
+
+app:get("/json_decode", function(request,id)
+    ngx.say("==============")
+    local t = utils:to_json(request)
+    return t 
+end)
+
+### 3-2.返回结果
+==============
+{"key":"value"}
+
 
 PS:转载到其它平台请注明作者姓名及原文链接，请勿用于商业用途。
 
