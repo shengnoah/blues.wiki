@@ -158,7 +158,7 @@ end
 return bjson
 ```
 
-到此，一次WAF的Rule加载到Share Diciton的过程我们模拟处理完了， 下面做一次用户请求数据与WAF Rule对撞的演示。
+
 
 
 再看一下改过的代码：
@@ -192,3 +192,5 @@ local t = bjson.decode(json_text)
 buffer.sett("rule", t)
 buffer.set("candylab", "Candylab:Blues")
 ```
+
+到此，一次WAF的Rule加载到Share Diciton的过程我们模拟处理完了， 下面做一次用户请求数据与WAF Rule对撞的演示。
