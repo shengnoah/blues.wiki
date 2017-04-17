@@ -13,4 +13,15 @@ app:get("/xwaf", function(request,id)
     ngx.say(bjson.pprint(meta))
     ngx.say(bjson.pprint(xwaf))
 end)
+
+
+app:get("/ltbl", function(request,id)
+    local json_text = {Id=25, RuleType="args", RuleItem="(onmouseover|onerror|onload)\\="}
+    local t = bjson.decode(json_text)
+
+    buffer.sett("args", t)
+    meta = buffer.gett("args")
+    ngx.say(bjson.pprint(meta))
+    ngx.say(bjson.pprint(xwaf))
+end)
 ```
