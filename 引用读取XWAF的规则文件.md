@@ -24,3 +24,33 @@ app:get("/ltbl", function(request,id)
     ngx.say(bjson.pprint(meta))
 end)
 ```
+
+XWAF有不单一个rules文件，我们选中了其中的args这个文件进行了读取，下面我们要在init.lua中读取这些数据，在init阶段读取，在content阶段的app.lua中读取这个args结构：
+
+init.lua
+```lua
+local buffer = require "buffer"
+local bjson = require "utils.bjson"
+
+local json_text = bjson.loadf("./app/data/rules/testcase", env)
+local t = bjson.decode(json_text)
+buffer.sett("rule", t)
+buffer.set("candylab", "Candylab:Blues")
+
+
+
+--这是针对读取args规则的三句新加代码
+local json_text = bjson.loadf("./app/data/rules/args.rule", env)
+local t = bjson.decode(json_text)
+buffer.sett("init_args", t)
+```
+
+app.lua
+```lua
+app:get("/xwaf_rules", function(request,id)
+    meta = buffer.gett("init_args")
+    ngx.say(bjson.pprint(meta))
+end)
+```
+而下面的数据碰撞就是针对这个args规则进行演示的。
+
