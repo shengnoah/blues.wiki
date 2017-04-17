@@ -105,6 +105,36 @@ end)
 ```
 以上面说明share diction读取正常，然后从init_by阶段，把rule文件中的json数据读入到Share Diction中。
 
+在init.lua中加入如下代码：
+
+```lua
+local json = require "cjson"
+local util = require "cjson.util"
+local json_text = util.file_load("./app/data/rules/testcase", env)
+local t = json.decode(json_text)
+buffer.sett("rule", t)
+```
+
+然后我们在content阶段，在app.lua加入一个读取动作，读取这个rule。
+
+```lua
+app:get("/getrule", function(request,id)
+    local json = require "cjson"
+    local util = require "cjson.util"
+    local meta = buffer.gett("rule")
+    ngx.say(util.serialise_value(meta))
+end)
+```
+
+
+然后发现，引用cjson用的比较难看，都封装到buffer.lua里。
+
+
+
+
+
+
+
 
 
 
