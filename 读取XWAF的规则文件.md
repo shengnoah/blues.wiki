@@ -4,7 +4,6 @@ app.lua
 
 ```lua
 app:get("/xwaf", function(request,id)
-    --local xwaf = {Id=25, RuleType="args", RuleItem="(onmouseover|onerror|onload)\\="}
     local json_text = bjson.loadf("./app/data/rules/args.rule", env)
     local t = bjson.decode(json_text)
 
