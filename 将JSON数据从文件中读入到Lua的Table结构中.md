@@ -129,7 +129,7 @@ end)
 
 然后发现，引用cjson用的比较难看，都封装到utils/bjson.lua里。
 
-
+```lua
 local json = require "cjson"
 local util = require "cjson.util"
 local bjson = {}
