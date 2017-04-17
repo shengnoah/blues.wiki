@@ -47,4 +47,5 @@ function buffer.gett(_key)
 end
 return buffer
 ```
+然后，我们可以实验在content阶段，通过这个库读取rule结构,从文件读取到Table变量中，然后把Table变量通过转成JSON字符串存到Share Diction中，再从Share Diction中读出到Table中，我们模式这个过程，然后把这个过程放到init阶段完成。
 
