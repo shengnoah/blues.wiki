@@ -47,7 +47,7 @@ function buffer.gett(_key)
 end
 return buffer
 ```
-然后，我们可以实验在content阶段，通过这个库读取rule结构,从文件读取到Table变量中，然后把Table变量通过转成JSON字符串存到Share Diction中，再从Share Diction中读出到Table中，我们模式这个过程，然后把这个过程放到init阶段完成。
+然后，我们可以实验在Content阶段，通过这个库读取Rule结构,从文件读取到Table变量中，然后把Table变量通过转成JSON字符串存到Share Diction中，再从Share Diction中读出到Table中，我们模拟这个过程，然后把这个过程放到init阶段完成。
 
 下面这个函数，只是set key和get key操作。
 
@@ -193,4 +193,4 @@ buffer.sett("rule", t)
 buffer.set("candylab", "Candylab:Blues")
 ```
 
-到此，一次WAF的Rule加载到Share Diciton的过程我们模拟处理完了， 下面做一次用户请求数据与WAF Rule对撞的演示。
+到此，一次WAF的Rule加载到Share Diciton的过程我们模拟处理完了， 下一次实验，让用户请求数据与WAF Rule进行对撞演示。
