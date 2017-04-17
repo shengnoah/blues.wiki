@@ -162,6 +162,9 @@ return bjson
 
 
 再看一下改过的代码：
+
+app.lua
+
 ```lua
 app:get("/get_rule", function(request,id)
     local ret = buffer.get("candylab")
@@ -178,3 +181,14 @@ app:get("/get_data", function(request,id)
 end)
 ```
 
+init.lua
+
+```lua
+local buffer = require "buffer"
+local bjson = require "utils.bjson"
+
+local json_text = bjson.loadf("./app/data/rules/testcase", env)
+local t = bjson.decode(json_text)
+buffer.sett("rule", t)
+buffer.set("candylab", "Candylab:Blues")
+```
