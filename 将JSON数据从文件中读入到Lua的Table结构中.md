@@ -49,3 +49,70 @@ return buffer
 ```
 然后，我们可以实验在content阶段，通过这个库读取rule结构,从文件读取到Table变量中，然后把Table变量通过转成JSON字符串存到Share Diction中，再从Share Diction中读出到Table中，我们模式这个过程，然后把这个过程放到init阶段完成。
 
+下面这个函数，只是set key和get key操作。
+
+```lua
+require "log"
+local buffer = require "buffer"
+local utils = require "utils.utils"
+local Application = require "orc"
+app = Application.new()
+
+app:get("/set", function(request,id)
+    buffer.set("testkey", "testvalue")
+    local ret = buffer.get("testkey")
+    ngx.say(ret)
+end)
+```
+
+而下面这个操作，是完成set table和get table操作。
+
+
+```lua
+app:get("/sett", function(request,id)
+    local json = require "cjson"
+    local util = require "cjson.util"
+    local json_text = util.file_load("./app/data/rules/testcase", env)
+    local t = json.decode(json_text)
+    buffer.sett("r1", t)
+    meta = buffer.gett("r1")
+    ngx.say(util.serialise_value(meta))
+end)
+```
+
+而对Rule到Share Diction的Set操作，我们只在Init阶段做一次。
+
+首先，我们需要的是在conf文件中引入lua_shared_diction和init_by_lua_file这两个配置。
+```
+lua_shared_dict g_waf 10m;
+init_by_lua_file ./app/init.lua;
+```
+
+然后在app.lua同级目录创建init.lua,加入如下测试代码：
+
+```lua
+local buffer = require "buffer"
+buffer.set("candylab", "Candylab:Blues")
+```
+
+然后，在app.lua中读取candylab这个key的value值：
+
+```lua
+app:get("/rule", function(request,id)
+    local ret = buffer.get("candylab")
+    ngx.say(ret)
+end)
+```
+以上面说明share diction读取正常，然后从init_by阶段，把rule文件中的json数据读入到Share Diction中。
+
+
+
+
+
+
+
+
+
+
+
+
