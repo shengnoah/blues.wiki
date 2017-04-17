@@ -12,7 +12,6 @@ app:get("/xwaf", function(request,id)
     buffer.sett("args", t)
     meta = buffer.gett("args")
     ngx.say(bjson.pprint(meta))
-    ngx.say(bjson.pprint(xwaf))
 end)
 
 
@@ -23,6 +22,5 @@ app:get("/ltbl", function(request,id)
     buffer.sett("args", t)
     meta = buffer.gett("args")
     ngx.say(bjson.pprint(meta))
-    ngx.say(bjson.pprint(xwaf))
 end)
 ```
