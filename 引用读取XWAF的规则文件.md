@@ -69,6 +69,18 @@ end)
 而下面的数据碰撞就是针对这个args规则进行演示的,我们继续在content阶段，用一个GET方法请求模拟这个WAF规则命中的过程，不选POST而选GET，因为GET取参数简单，便于集中经历说明规则进行简单的比较，而不是把重点放在解析POST过来的参数和内容上。
 
 
+```lua
+app:get("/greatball", function(request,id)
+    meta = buffer.gett("init_args")
+    ngx.say(bjson.pprint(meta))
+    ngx.say(request.params.cmd_url)
+end)
+```
+
+
+我们创建一个有greatball的请求，我们简单的模拟一些这个请求数据与WAF规则对比的过程。在这个方法里，我们同时取得了,url和args这个规则所有的数据，下面就是按什么样的方式进行数据配对了。
+
+
 PS:转载到其它平台请注明作者姓名及原文链接，请勿用于商业用途。
 
 [糖果实验室](http://www.candylab.net)
