@@ -1,4 +1,15 @@
-XWAF是一款开源的WAF产品，详细的介绍大家参考: [开源WEB防火墙XWAF介绍](https://www.openresty.com.cn/X-WAF-README.html) ，作者的官方的站点[XWAF官网](https://waf.xsec.io/)。
+---
+layout: post
+title: 引用读取XWAF的规则文件
+date:   2017-04-17 10:00:18 +0800 
+categories: candylab
+---
+
+
+作者：糖果
+
+
+XWAF是一款开源的WAF产品，详细的介绍大家参考: [开源WEB防火墙XWAF介绍](https://www.openresty.com.cn/X-WAF-README.html) ，作者的官方的站点：[XWAF官网](https://waf.xsec.io/)。
 
 在之前的工程中，我们就直接引入了XWAF的规则文件，我们在此模拟读入一个标准的XWAF的JSON规则文件到Share.Diction中。
 
@@ -52,5 +63,13 @@ app:get("/xwaf_rules", function(request,id)
     ngx.say(bjson.pprint(meta))
 end)
 ```
+
+我们要做数据过滤，而且是基于正则的，所以在项目最开始阶段，直接引入了XWAF的规则文件。在content阶段的读取的这些数据，在init阶段同样可以读取。
 而下面的数据碰撞就是针对这个args规则进行演示的。
 
+
+PS:转载到其它平台请注明作者姓名及原文链接，请勿用于商业用途。
+
+[糖果实验室](http://www.candylab.net)
+
+http://www.candylab.net
